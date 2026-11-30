@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 2 · Còpies de seguretat i automatització</title>
+  <link rel="stylesheet" href="../../css/estils.css">
+
+  <style>
+    .captura {
+      margin: 20px 0 30px;
+    }
+
+    .captura img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #dde2e7;
+    }
+
+    .captura figcaption {
+      color: #57626c;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .apartat {
+      margin-top: 35px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="hero">
+  <nav class="hero-nav">
+    <a href="../../index.html">Portada</a>
+    <a href="../index.html">Índex de sprints</a>
+    <a href="index.html">Sprint 2</a>
+  </nav>
+
+  <div class="hero-titol">
+    <p class="miguetes">
+      <a href="../../index.html">Portada</a> /
+      <a href="../index.html">Ubuntu</a> /
+      <a href="index.html">Sprint 2</a>
+    </p>
+
+    <h1>Sprint 2 · Còpies de seguretat i automatització</h1>
+    <p class="subtitol">
+      Ubuntu · Escape room «L'arxiu perdut»
+    </p>
+  </div>
+</header>
+
+<main class="contenidor">
+<section class="panell">
+
+  <h2 id="index-apartats">Índex d'apartats</h2>
+
+  <table class="taula-apartats">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Apartat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td><a href="#nivell0">Preparació de l'arxiu</a></td></tr>
+      <tr><td>1</td><td><a href="#sala1">Còpia amb cp</a></td></tr>
+      <tr><td>2</td><td><a href="#sala2">Còpia amb rsync</a></td></tr>
+      <tr><td>3</td><td><a href="#sala3">Imatge de disc amb dd</a></td></tr>
+      <tr><td>4</td><td><a href="#sala4">Còpies amb Déjà Dup</a></td></tr>
+      <tr><td>5</td><td><a href="#sala5">Automatització amb cron</a></td></tr>
+      <tr><td>6</td><td><a href="#sala6">Automatització amb anacron</a></td></tr>
+      <tr><td>7</td><td><a href="#conclusio">Conclusió</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Introducció</h2>
+
+  <p>
+    En aquesta pràctica hem treballat diferents eines
+    per fer còpies de seguretat i recuperar fitxers
+    en el sistema operatiu Ubuntu.
+  </p>
+
+  <p>
+    La pràctica consisteix en un escape room de sis sales.
+    A cada sala hem de recuperar una clau utilitzant
+    una eina diferent. Finalment, les sis claus formen
+    una frase secreta.
+  </p>
+
+  <!-- NIVELL 0 -->
+
+  <article class="apartat" id="nivell0">
+
+    <h2>0. Preparació de l'arxiu</h2>
+
+    <p>
+      Primer hem afegit un disc virtual d'1 GB
+      a la màquina virtual d'Ubuntu. En el nostre cas,
+      el disc correspon a /dev/sdb.
+    </p>
+
+    <p>
+      Amb fdisk hem creat dues particions i les hem
+      formatat amb el sistema de fitxers ext4.
+    </p>
+
+    <table class="taula-apartats">
+      <thead>
+        <tr>
+          <th>Partició</th>
+          <th>Mida</th>
+          <th>Etiqueta</th>
+          <th>Muntatge</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>/dev/sdb1</td>
+          <td>800 MiB</td>
+          <td>copies</td>
+          <td>/mnt/copies</td>
+        </tr>
+        <tr>
+          <td>/dev/sdb2</td>
+          <td>223 MiB</td>
+          <td>caixa</td>
+          <td>/mnt/caixa</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Hem configurat el fitxer /etc/fstab perquè
+      les particions es muntin automàticament.
+      També hem creat els scripts crea_sala.sh
+      i desastre.sh.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/1captura.png"
+           alt="Preparació de la sala"
+           loading="lazy">
+      <figcaption>
+        Captura 1. Preparació de la sala i comprovació
+        de les dues particions muntades.
+      </figcaption>
+    </figure>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <!-- SALA 1 -->
+
+  <article class="apartat" id="sala1">
+
+    <h2>1. Còpia de seguretat amb cp</h2>
+
+    <p>
+      Hem utilitzat l'ordre cp -a per copiar
+      tota la carpeta de la sala al disc de còpies.
+      Aquesta opció conserva els permisos i les dates
+      dels fitxers.
+    </p>
+
+    <p>
+      Després hem provocat el primer desastre,
+      que ha eliminat la carpeta expedients.
+      Hem recuperat la carpeta des de la còpia
+      de seguretat i hem llegit la primera clau.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/2captura.png"
+           alt="Recuperació amb cp"
+           loading="lazy">
+      <figcaption>
+        Captura 2. Recuperació dels expedients
+        i de la primera clau.
+      </figcaption>
+    </figure>
+
+    <p><strong>Clau de la sala 1: UNA</strong></p>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <!-- SALA 2 -->
+
+  <article class="apartat" id="sala2">
+
+    <h2>2. Còpia de seguretat amb rsync</h2>
+
+    <p>
+      Hem utilitzat rsync per sincronitzar
+      els fitxers de la sala amb la carpeta
+      de còpies de seguretat.
+    </p>
+
+    <p>
+      A diferència de cp, rsync permet copiar
+      únicament els fitxers nous o modificats,
+      reduint el temps necessari.
+    </p>
+
+    <p>
+      Després del desastre hem utilitzat l'opció
+      --dry-run juntament amb --delete per comprovar
+      què passaria si tornéssim a sincronitzar.
+      Hem vist que també s'eliminaria la clau
+      de la còpia.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/3.1captura.png"
+           alt="Simulació amb dry-run"
+           loading="lazy">
+      <figcaption>
+        Captura 3.1. Simulació de l'eliminació
+        del fitxer clau2.txt.
+      </figcaption>
+    </figure>
+
+    <p>
+      Hem recuperat el fitxer de la clau
+      des de la còpia de seguretat.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/3.2captura.png"
+           alt="Segona clau recuperada"
+           loading="lazy">
+      <figcaption>
+        Captura 3.2. Recuperació de la segona clau.
+      </figcaption>
+    </figure>
+
+    <p>
+      També hem utilitzat les opcions --backup
+      i --backup-dir per conservar els fitxers
+      eliminats en una carpeta separada.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/3.3captura.png"
+           alt="Fitxers eliminats"
+           loading="lazy">
+      <figcaption>
+        Captura 3.3. Comprovació del fitxer
+        cita.txt a la carpeta d'esborrats.
+      </figcaption>
+    </figure>
+
+    <p><strong>Clau de la sala 2: CÒPIA</strong></p>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <!-- SALA 3 -->
+
+  <article class="apartat" id="sala3">
+
+    <h2>3. Imatge de disc amb dd</h2>
+
+    <p>
+      En aquesta sala hem creat una imatge
+      de la partició de la caixa forta amb dd.
+      Aquesta eina permet copiar una partició
+      sector a sector.
+    </p>
+
+    <p>
+      Hem utilitzat sha256sum per comparar
+      el hash de la partició original amb
+      el hash de la imatge creada.
+      Els dos hashes coincideixen.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/4.1captura.png"
+           alt="Comparació dels hashes"
+           loading="lazy">
+      <figcaption>
+        Captura 4.1. Comprovació dels hashes
+        SHA-256 de la partició i de la imatge.
+      </figcaption>
+    </figure>
+
+    <p>
+      Després hem formatat la partició de la
+      caixa forta per simular la pèrdua de dades.
+      Només hi ha quedat la carpeta lost+found.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/4.2captura.png"
+           alt="Caixa forta després del formateig"
+           loading="lazy">
+      <figcaption>
+        Captura 4.2. Contingut de la caixa forta
+        després del desastre.
+      </figcaption>
+    </figure>
+
+    <p>
+      Finalment hem restaurat la imatge de la
+      partició i hem recuperat la tercera clau.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/4.3captura.png"
+           alt="Tercera clau recuperada"
+           loading="lazy">
+      <figcaption>
+        Captura 4.3. Recuperació de la tercera
+        clau després de restaurar la imatge.
+      </figcaption>
+    </figure>
+
+    <p><strong>Clau de la sala 3: SENSE</strong></p>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <!-- SALA 4 -->
+
+  <article class="apartat" id="sala4">
+
+    <h2>4. Còpies de seguretat amb Déjà Dup</h2>
+
+    <p>
+      Hem instal·lat Déjà Dup, una aplicació
+      gràfica que permet fer còpies de seguretat
+      sense necessitat d'utilitzar comandes.
+    </p>
+
+    <p>
+      Hem configurat la carpeta sala com a origen
+      i /mnt/copies/dejadup com a destinació.
+      Primer hem fet una còpia completa i després
+      una segona còpia incremental.
+    </p>
+
+    <p>
+      Després d'eliminar el fitxer de la quarta
+      clau, hem utilitzat l'opció Restore
+      per recuperar-lo a la ubicació original.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/5.1captura.png"
+           alt="Restauració amb Déjà Dup"
+           loading="lazy">
+      <figcaption>
+        Captura 5.1. Confirmació de la restauració
+        correcta del fitxer amb Déjà Dup.
+      </figcaption>
+    </figure>
+
+    <figure class="captura">
+      <img src="captures/5.2captura.png"
+           alt="Quarta clau recuperada"
+           loading="lazy">
+      <figcaption>
+        Captura 5.2. Lectura de la quarta clau
+        des del terminal.
+      </figcaption>
+    </figure>
+
+    <p><strong>Clau de la sala 4: PROVAR</strong></p>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <!-- SALA 5 -->
+
+  <article class="apartat" id="sala5">
+
+    <h2>5. Automatització de còpies amb cron</h2>
+
+    <p>
+      Hem creat un script anomenat copia_nit.sh
+      que permet fer còpies de seguretat
+      automàticament amb rsync.
+    </p>
+
+    <p>
+      El script també guarda un registre
+      de les còpies realitzades al fitxer copies.log.
+    </p>
+
+    <p>
+      Inicialment hem configurat cron perquè
+      executi el script cada minut i així
+      comprovar que funciona correctament.
+    </p>
+
+    <p>
+      Després de recuperar la cinquena clau,
+      hem modificat la configuració perquè
+      la còpia es faci cada dia a les dues de la nit.
+    </p>
+
+    <pre><code>0 2 * * * /home/ubuntu/escape/copia_nit.sh</code></pre>
+
+    <figure class="captura">
+      <img src="captures/6captura.png"
+           alt="Configuració de cron"
+           loading="lazy">
+      <figcaption>
+        Captura 6. Registre de les còpies
+        automàtiques i configuració final de cron.
+      </figcaption>
+    </figure>
+
+    <p><strong>Clau de la sala 5: NO</strong></p>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <!-- SALA 6 -->
+
+  <article class="apartat" id="sala6">
+
+    <h2>6. Automatització amb anacron</h2>
+
+    <p>
+      En aquesta última sala hem utilitzat anacron
+      per generar un informe diari del sistema,
+      encara que l'ordinador hagi estat apagat.
+    </p>
+
+    <p>
+      Hem creat el script informe-sala dins
+      de /etc/cron.daily. Aquest script guarda
+      la data, el temps d'activitat del sistema
+      i l'espai disponible del disc de còpies.
+    </p>
+
+    <p>
+      Hem modificat el retard d'execució
+      d'anacron i hem reiniciat la màquina virtual
+      per comprovar que l'informe es genera
+      automàticament.
+    </p>
+
+    <figure class="captura">
+      <img src="captures/7captura.png"
+           alt="Informe d'anacron i frase secreta"
+           loading="lazy">
+      <figcaption>
+        Captura 7. Informe automàtic, data
+        de l'última execució i frase secreta.
+      </figcaption>
+    </figure>
+
+    <p><strong>Clau de la sala 6: SERVEIX</strong></p>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <!-- CONCLUSIÓ -->
+
+  <article class="apartat" id="conclusio">
+
+    <h2>7. Conclusió</h2>
+
+    <p>
+      En aquesta pràctica hem après a crear
+      diferents tipus de còpies de seguretat,
+      recuperar fitxers i automatitzar tasques
+      amb cron i anacron.
+    </p>
+
+    <p>
+      També hem comprovat que no és suficient
+      fer una còpia de seguretat, sinó que
+      és important verificar que es pot restaurar
+      correctament quan sigui necessari.
+    </p>
+
+    <div style="background:#f5f6f8; border:1px solid #dde2e7; border-radius:12px; padding:22px; text-align:center;">
+
+      <h3>Frase secreta</h3>
+
+      <p style="font-size:1.3rem; font-weight:bold; color:#0c6e73;">
+        UNA CÒPIA SENSE PROVAR NO SERVEIX
+      </p>
+
+    </div>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <p>
+    <a class="boto" href="index.html">
+      Tornar a les pràctiques de l'Sprint 2
+    </a>
+  </p>
+
+</section>
+</main>
+
+<footer class="peu">
+  <p class="autoria">
+    Marc Bertomeu Panisello · Sistemes Operatius (ISOPJ1)
+  </p>
+  <p>
+    Activitat basada en la guia de Mireia Consarnau (2026).
+  </p>
+</footer>
+
+</body>
+</html>
