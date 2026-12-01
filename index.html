@@ -1,68 +1,262 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistemes Operatius - Portada</title>
-<link rel="stylesheet" href="css/estils.css">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Sistemes Operatius - Portada</title>
+
+  <link rel="stylesheet" href="css/estils.css">
 </head>
+
 <body>
 
+<!-- CAPÇALERA -->
+
 <header class="hero">
+
   <nav class="hero-nav">
-    <a href="index.html">Portada</a>
+    <a href="index.html" aria-current="page">Portada</a>
     <a href="ubuntu/index.html">Ubuntu</a>
     <a href="windows/index.html">Windows</a>
-    <a href="URL_DEL_TEU_REPOSITORI" target="_blank" rel="noopener">Codi a GitHub ↗</a>
+
+    <a href="https://github.com/marcbertomeu/sistemes_operatius"
+       target="_blank"
+       rel="noopener">
+      Codi a GitHub ↗
+    </a>
   </nav>
+
   <div class="hero-titol">
     <h1>Sistemes Operatius</h1>
-    <p class="subtitol">Mòdul ISOPJ1 · Cicle Formatiu de Grau Superior</p>
+
+    <p class="subtitol">
+      Mòdul ISOPJ1 · Cicle Formatiu de Grau Superior
+    </p>
   </div>
+
 </header>
 
-<main class="contenidor">
-  <section class="panell portada-hero">
-    <img src="img/portada.svg" alt="Il·lustració d'un terminal de sistema operatiu" class="imatge-portada">
+<!-- CONTINGUT PRINCIPAL -->
 
-    <div class="fitxa-alumne">
-      <p><strong>Alumne/a:</strong> Marc Bertomeu Panisello</p>
-      <p><strong>Curs:</strong> 2026-2027</p>
-      <p><strong>Centre:</strong> IES Ebre</p>
-      <p><strong>Repositori:</strong> sistemes_operatius</p>
+<main class="contenidor">
+
+  <section class="panell portada-hero">
+
+    <div class="portada-grid">
+
+      <!-- TERMINAL DECORATIU -->
+
+      <div class="terminal-finestra">
+
+        <div class="terminal-barra">
+          <span class="terminal-punt vermell"></span>
+          <span class="terminal-punt groc"></span>
+          <span class="terminal-punt verd"></span>
+
+          <span class="terminal-nom">
+            bash
+          </span>
+        </div>
+
+        <div class="terminal-contingut">
+
+          <p class="comanda">$ whoami</p>
+          <p class="sortida">alumne_iesebre</p>
+
+          <br>
+
+          <p class="comanda">$ cat sprint1.md</p>
+          <p class="sortida">Instal·lant el SO...</p>
+
+          <br>
+
+          <p class="comanda">$ _</p>
+
+        </div>
+
+      </div>
+
+      <!-- INFORMACIÓ PERSONAL -->
+
+      <div class="fitxa-alumne">
+
+        <h2>INFORMACIÓ DE L'ALUMNE</h2>
+
+        <p>
+          <strong>Alumne/a:</strong>
+          Marc Bertomeu Panisello
+        </p>
+
+        <p>
+          <strong>Curs:</strong>
+          2026-2027
+        </p>
+
+        <p>
+          <strong>Centre:</strong>
+          IES Ebre
+        </p>
+
+        <p>
+          <strong>Repositori:</strong>
+          sistemes_operatius
+        </p>
+
+      </div>
+
     </div>
 
-    <br>
-    <a class="boto" href="ubuntu/index.html">Ubuntu →</a>
-    <a class="boto" href="windows/index.html">Windows →</a>
+    <!-- UBUNTU I WINDOWS -->
+
+    <div class="portada-botons">
+
+      <a class="boto" href="ubuntu/index.html">
+
+        <svg class="icona-so"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+          <rect x="2" y="3" width="20"
+                height="18" rx="3"/>
+
+          <path d="m6 8 4 4-4 4"/>
+          <path d="M13 16h5"/>
+
+        </svg>
+
+        Ubuntu
+
+        <span class="fletxa">→</span>
+
+      </a>
+
+      <a class="boto" href="windows/index.html">
+
+        <svg class="icona-so"
+             viewBox="0 0 24 24"
+             fill="currentColor"
+             aria-hidden="true">
+
+          <path d="M2 4.5 11 3v8H2z"/>
+          <path d="M13 2.7 22 1v10h-9z"/>
+          <path d="M2 13h9v8l-9-1.5z"/>
+          <path d="M13 13h9v10l-9-1.7z"/>
+
+        </svg>
+
+        Windows
+
+        <span class="fletxa">→</span>
+
+      </a>
+
+    </div>
+
+    <!-- LLICÈNCIA -->
 
     <div class="bloc-llicencia">
+
       <h3>Llicència d'aquest treball</h3>
-      <p>Per defecte, tot el contingut d'aquesta web es publica amb la llicència
-         <strong>Creative Commons Reconeixement–NoComercial–CompartirIgual (CC BY-NC-SA 4.0)</strong>:
-         qualsevol persona pot veure i compartir el teu treball, sempre que
-         <strong>et citi com a autor/a</strong> i <strong>no en faci un ús comercial</strong>.</p>
-      <p>Pots mantenir-la o triar-ne una altra a
-         <a href="https://creativecommons.org/choose/?lang=ca" target="_blank" rel="noopener">creativecommons.org/choose</a>;
-         només cal que actualitzis l'enllaç i la insígnia d'aquí sota i del peu de cada pàgina.</p>
+
+      <p>
+        Per defecte, tot el contingut d'aquesta web
+        es publica amb la llicència
+
+        <strong>
+          Creative Commons
+          Reconeixement–NoComercial–CompartirIgual
+          (CC BY-NC-SA 4.0)
+        </strong>:
+
+        qualsevol persona pot veure i compartir
+        el teu treball, sempre que
+        <strong>et citi com a autor/a</strong>
+        i <strong>no en faci un ús comercial</strong>.
+      </p>
+
+      <p>
+        Pots mantenir-la o triar-ne una altra a
+
+        <a href="https://creativecommons.org/choose/?lang=ca"
+           target="_blank"
+           rel="noopener">
+          creativecommons.org/choose
+        </a>;
+
+        només cal que actualitzis l'enllaç
+        i la insígnia d'aquí sota i del peu
+        de cada pàgina.
+      </p>
+
       <div class="badge-cc">
-        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">
-          <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="Llicència Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0" width="88" height="31">
+
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+           target="_blank"
+           rel="license noopener">
+
+          <img
+            src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png"
+            alt="Llicència Creative Commons BY-NC-SA 4.0"
+            width="88"
+            height="31">
+
         </a>
+
         <span>CC BY-NC-SA 4.0</span>
+
       </div>
+
     </div>
+
   </section>
+
 </main>
 
+<!-- PEU DE PÀGINA -->
+
 <footer class="peu">
+
   <p class="peu-llicencia">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">
-      <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="Llicència Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0" width="88" height="31">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank"
+       rel="license noopener">
+
+      <img
+        src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png"
+        alt="Llicència Creative Commons BY-NC-SA 4.0"
+        width="88"
+        height="31">
+
     </a>
-    <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
+
+    <span>
+      Contingut sota llicència
+
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+         target="_blank"
+         rel="license noopener">
+        CC BY-NC-SA 4.0
+      </a>
+    </span>
+
   </p>
-  <p class="autoria">Autor/a: <strong>Nom Cognom1 Cognom2</strong> · Pràctica 0 · Sistemes Operatius (ISOPJ1)</p>
+
+  <p class="autoria">
+    Autor/a:
+    <strong>Marc Bertomeu Panisello</strong>
+    · Sistemes Operatius (ISOPJ1)
+    · 2026-2027
+  </p>
+
 </footer>
 
 </body>
