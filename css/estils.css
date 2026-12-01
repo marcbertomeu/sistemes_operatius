@@ -1,245 +1,726 @@
-/* Full de estils comu per a tot el lloc.
-   Enllaça-la sempre igual:
-   <link rel="stylesheet" href="../css/estils.css">  (des d'una carpeta de sprint)
-   <link rel="stylesheet" href="css/estils.css">      (des de l'arrel) */
+/* =========================================
+   SISTEMES OPERATIUS
+   Tema visual Terminal Linux
+   ========================================= */
 
 :root {
-  --mari: #122542;
-  --teal: #0c6e73;
-  --ambre: #c9821f;
-  --tinta: #1b2430;
-  --tinta-suau: #57626c;
-  --fons: #f5f6f8;
-  --blanc: #ffffff;
-  --vora: #dde2e7;
-  --radi: 12px;
+  color-scheme: dark;
+
+  --mari: #86efac;
+  --teal: #69df9b;
+  --ambre: #eab54d;
+  --tinta: #e2e8e4;
+  --tinta-suau: #9caaa3;
+  --fons: #090d10;
+  --blanc: #11181c;
+  --vora: #293b35;
+  --radi: 10px;
+
+  --terminal: #080c0f;
+  --verd-fosc: #14251c;
+  --font-terminal: "Cascadia Code", "JetBrains Mono",
+                   Consolas, "Liberation Mono", monospace;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--tinta);
   background: var(--fons);
-  line-height: 1.55;
+  line-height: 1.7;
 }
 
-a { color: var(--teal); text-decoration: none; }
-a:hover { text-decoration: underline; }
+::selection {
+  color: #080c0f;
+  background: #86efac;
+}
+
+/* ENLLAÇOS */
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: #b7ffca;
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}
+
+/* CONTENIDOR GENERAL */
 
 .contenidor {
-  max-width: 900px;
+  max-width: 1050px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
-/* ---------- Capçalera / hero (present a totes les pàgines) ---------- */
+/* CAPÇALERA */
+
 .hero {
-  background: linear-gradient(125deg, var(--mari) 0%, var(--teal) 55%, var(--ambre) 100%);
-  padding-bottom: 60px;
-  color: var(--blanc);
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(45, 105, 68, 0.17),
+      transparent 70%
+    ),
+    #0c1215;
+
+  padding-bottom: 65px;
+  color: var(--tinta);
+  border-bottom: 1px solid var(--vora);
 }
 
 .hero-nav {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  align-items: center;
   flex-wrap: wrap;
-  padding: 18px 20px 0;
+  gap: 10px;
+  padding: 24px 20px 0;
 }
 
 .hero-nav a {
-  color: rgba(255, 255, 255, 0.95);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 7px 16px;
-  border-radius: 999px;
+  font-family: var(--font-terminal);
   font-size: 0.85rem;
+  color: var(--tinta-suau);
+  background: #11181c;
+  border: 1px solid var(--vora);
+  border-radius: 6px;
+  padding: 8px 17px;
+  text-decoration: none;
+  transition: 0.15s ease;
+}
+
+.hero-nav a:hover,
+.hero-nav a[aria-current="page"] {
+  color: var(--teal);
+  border-color: #4a805c;
+  background: var(--verd-fosc);
   text-decoration: none;
 }
-.hero-nav a:hover { background: rgba(255, 255, 255, 0.24); text-decoration: none; }
 
 .hero-titol {
   text-align: center;
-  padding: 30px 20px 0;
+  padding: 38px 20px 0;
+}
+
+.hero-titol h1 {
+  font-family: var(--font-terminal);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+  color: var(--mari);
+}
+
+.hero-titol h1::before {
+  content: "> ";
+  color: #508b64;
+}
+
+.hero-titol .subtitol {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--tinta-suau);
 }
 
 .hero-titol .miguetes {
-  font-size: 0.85rem;
-  opacity: 0.85;
-  margin: 0 0 10px;
-}
-.hero-titol .miguetes a { color: #fff; text-decoration: underline; }
-
-.hero-titol h1 {
-  margin: 0 0 8px;
-  font-size: 2.1rem;
-  color: #fff;
+  font-family: var(--font-terminal);
+  font-size: 0.8rem;
+  color: var(--tinta-suau);
+  margin: 0 0 14px;
 }
 
-.hero-titol p.subtitol {
-  margin: 0;
-  opacity: 0.92;
-  font-size: 1.05rem;
+.hero-titol .miguetes a {
+  color: var(--teal);
 }
 
-/* ---------- Panell blanc flotant que xafa el hero ---------- */
-main { padding-bottom: 50px; }
+/* PANELLS */
+
+main {
+  padding-bottom: 25px;
+}
 
 .panell {
-  background: var(--blanc);
-  border-radius: var(--radi);
-  box-shadow: 0 12px 32px rgba(18, 37, 66, 0.16);
-  margin-top: -42px;
-  padding: 32px 34px;
   position: relative;
   z-index: 1;
-}
-
-/* ---------- Portada ---------- */
-.portada-hero { text-align: center; }
-.portada-hero img.imatge-portada {
-  max-width: 300px;
-  width: 100%;
-  height: auto;
-  margin-bottom: 22px;
-}
-
-.fitxa-alumne {
-  display: inline-block;
-  background: var(--fons);
+  background: var(--blanc);
   border: 1px solid var(--vora);
   border-radius: var(--radi);
-  padding: 14px 22px;
-  margin: 20px 0;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  margin-top: -35px;
+  padding: 34px;
+}
+
+/* PORTADA */
+
+.portada-hero {
+  text-align: center;
+}
+
+.portada-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  margin: 0 0 25px;
+}
+
+.portada-hero img.imatge-portada {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  border-radius: var(--radi);
+}
+
+/* IL·LUSTRACIÓ DEL TERMINAL */
+
+.terminal-finestra {
+  background: var(--terminal);
+  border: 1px solid #34463e;
+  border-radius: 9px;
+  overflow: hidden;
   text-align: left;
 }
-.fitxa-alumne p { margin: 3px 0; }
-.fitxa-alumne strong { color: var(--mari); }
+
+.terminal-barra {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 15px;
+  background: #1c252a;
+  border-bottom: 1px solid var(--vora);
+}
+
+.terminal-punt {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.terminal-punt.vermell {
+  background: #ef6666;
+}
+
+.terminal-punt.groc {
+  background: #eab54d;
+}
+
+.terminal-punt.verd {
+  background: #4ade80;
+}
+
+.terminal-nom {
+  margin-left: auto;
+  font-family: var(--font-terminal);
+  font-size: 0.75rem;
+  color: var(--tinta-suau);
+}
+
+.terminal-contingut {
+  padding: 22px;
+  font-family: var(--font-terminal);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.terminal-contingut p {
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.terminal-contingut .comanda {
+  color: var(--teal);
+}
+
+.terminal-contingut .sortida {
+  color: var(--tinta);
+}
+
+/* INFORMACIÓ DE L'ALUMNE */
+
+.fitxa-alumne {
+  background: #0c1215;
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  padding: 20px 24px;
+  text-align: left;
+  margin: 0;
+}
+
+.fitxa-alumne h2 {
+  font-family: var(--font-terminal);
+  font-size: 0.85rem;
+  color: var(--teal);
+  margin: 0 0 16px;
+  letter-spacing: 0.05em;
+}
+
+.fitxa-alumne p {
+  margin: 7px 0;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.fitxa-alumne strong {
+  color: var(--mari);
+}
+
+/* BOTONS */
 
 .boto {
   display: inline-block;
-  background: var(--teal);
-  color: var(--blanc) !important;
-  padding: 12px 26px;
-  border-radius: var(--radi);
+  background: var(--verd-fosc);
+  color: var(--teal) !important;
+  border: 1px solid #3d7353;
+  padding: 11px 24px;
+  border-radius: 7px;
+  font-family: var(--font-terminal);
   font-weight: 600;
+  font-size: 0.9rem;
   text-decoration: none !important;
   margin-top: 8px;
+  transition: 0.15s ease;
 }
-.boto:hover { background: var(--mari); }
 
-/* ---------- Graella de targetes (sprints / apartats) ---------- */
+.boto:hover {
+  background: #203b29;
+  border-color: var(--teal);
+  color: #b7ffca !important;
+  text-decoration: none;
+}
+
+.portada-botons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 10px 0 25px;
+}
+
+.portada-botons .boto {
+  margin: 0;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.portada-botons .fletxa {
+  margin-left: auto;
+}
+
+.icona-so {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* TARGETES DELS SPRINTS */
+
 .rejilla-targetes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(
+    auto-fit, minmax(220px, 1fr)
+  );
   gap: 16px;
   margin: 24px 0 6px;
 }
 
 .targeta {
   display: block;
-  background: var(--fons);
+  background: #0c1215;
   border: 1px solid var(--vora);
   border-radius: var(--radi);
-  padding: 18px 20px;
-  transition: box-shadow 0.15s, transform 0.15s;
+  padding: 22px;
+  transition: border-color 0.15s, background 0.15s;
 }
+
 .targeta:hover {
-  box-shadow: 0 4px 14px rgba(12, 110, 115, 0.18);
-  transform: translateY(-2px);
+  border-color: #4a805c;
+  background: #142019;
   text-decoration: none;
 }
+
 .targeta .numero {
   display: inline-block;
-  background: var(--teal);
-  color: var(--blanc);
+  background: var(--verd-fosc);
+  color: var(--teal);
+  border: 1px solid #344c3b;
+  font-family: var(--font-terminal);
   font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
-  margin-bottom: 8px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 5px;
+  margin-bottom: 12px;
 }
-.targeta h3 { margin: 0 0 4px; color: var(--tinta); font-size: 1.05rem; }
-.targeta p { margin: 0; color: var(--tinta-suau); font-size: 0.9rem; }
 
-h1, h2 { color: var(--mari); }
+.targeta h3 {
+  margin: 0 0 7px;
+  color: var(--tinta);
+  font-size: 1.05rem;
+}
+
+.targeta p {
+  margin: 0;
+  color: var(--tinta-suau);
+  font-size: 0.9rem;
+}
+
+/* TÍTOLS I TEXT */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-terminal);
+  line-height: 1.45;
+}
+
+h1, h2 {
+  color: var(--mari);
+}
+
+h3 {
+  color: #b1ddbf;
+}
+
+h4 {
+  color: #c3d6c9;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 12px 0;
+}
+
+strong {
+  color: #e5f4e9;
+}
 
 .consell {
   color: var(--tinta-suau);
   font-size: 0.9rem;
   margin-top: 18px;
 }
-.consell code { background: var(--fons); padding: 1px 5px; border-radius: 4px; }
 
-/* ---------- Taula d'apartats (índex intern d'un sprint, amb ancoratges) ---------- */
+/* TAULES */
+
 .taula-apartats {
   width: 100%;
   border-collapse: collapse;
-  margin: 6px 0 8px;
+  margin: 16px 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
-.taula-apartats th, .taula-apartats td {
+
+.taula-apartats th,
+.taula-apartats td {
   text-align: left;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--vora);
 }
+
 .taula-apartats th {
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-family: var(--font-terminal);
+  background: #0c1215;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--teal);
+}
+
+.taula-apartats td:first-child {
   color: var(--tinta-suau);
 }
-.taula-apartats td:first-child, .taula-apartats th:first-child { width: 46px; color: var(--tinta-suau); }
-.taula-apartats tr:hover td { background: var(--fons); }
-.taula-apartats a { font-weight: 600; }
 
-/* ---------- Contingut d'un apartat, dins de la mateixa pàgina ---------- */
+.taula-apartats tr:hover td {
+  background: #16221b;
+}
+
+.taula-apartats a {
+  font-weight: 600;
+}
+
+/* APARTATS DE LES PRÀCTIQUES */
+
 .apartat {
   scroll-margin-top: 20px;
   padding-top: 26px;
-  margin-top: 26px;
+  margin-top: 30px;
   border-top: 1px solid var(--vora);
 }
-.apartat h2 { margin-top: 0; }
+
+.apartat h2 {
+  margin-top: 0;
+  border-left: 3px solid var(--teal);
+  padding-left: 14px;
+}
+
 .apartat img {
   max-width: 100%;
-  border-radius: var(--radi);
+  height: auto;
+  border-radius: 7px;
   border: 1px solid var(--vora);
   margin: 14px 0;
 }
-.apartat ul { padding-left: 22px; }
-.apartat li { margin: 4px 0; }
-.tornar-index { font-size: 0.85rem; }
 
-/* ---------- Peu de pàgina: llicència i autoria (fix a totes les pàgines) ---------- */
+.apartat ul {
+  padding-left: 24px;
+}
+
+.apartat li {
+  margin: 6px 0;
+}
+
+.apartat li::marker {
+  color: var(--teal);
+}
+
+.tornar-index {
+  font-family: var(--font-terminal);
+  font-size: 0.8rem;
+  margin-top: 25px;
+}
+
+/* BLOCS DE CODI */
+
+code {
+  font-family: var(--font-terminal);
+  color: var(--teal);
+  font-size: 0.88em;
+  background: #080c0f;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+pre {
+  background: #080c0f;
+  color: #a7e8ba;
+  border: 1px solid #304239;
+  border-left: 3px solid #69df9b;
+  border-radius: 7px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: var(--font-terminal);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin: 18px 0;
+  tab-size: 4;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* CAPTURES DE PANTALLA */
+
+.captura {
+  margin: 22px 0 30px;
+}
+
+.captura img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 7px !important;
+  border: 1px solid #34463e !important;
+  margin: 0;
+}
+
+.captura figcaption {
+  color: var(--tinta-suau) !important;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+/* PREGUNTES TEÒRIQUES */
+
+.pregunta {
+  background: #0c1215 !important;
+  border: 1px solid var(--vora) !important;
+  border-left: 3px solid #69df9b !important;
+  border-radius: 8px !important;
+  padding: 20px !important;
+  margin: 22px 0;
+}
+
+.pregunta h3 {
+  color: var(--teal) !important;
+  margin-top: 0;
+}
+
+/* ADAPTACIÓ DELS ESTILS ANTICS
+   D'ALGUNES PRÀCTIQUES */
+
+.panell div[style*="#f5f6f8"] {
+  background: #0c1215 !important;
+  border-color: var(--vora) !important;
+}
+
+.panell p[style*="#0c6e73"] {
+  color: var(--teal) !important;
+}
+
+/* LLICÈNCIA */
+
+.bloc-llicencia {
+  background: #0c1215;
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  padding: 20px 24px;
+  margin-top: 25px;
+  text-align: left;
+}
+
+.bloc-llicencia h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: var(--mari);
+}
+
+.bloc-llicencia p {
+  color: var(--tinta-suau);
+  font-size: 0.88rem;
+  margin: 8px 0;
+}
+
+.bloc-llicencia .badge-cc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  font-size: 0.85rem;
+}
+
+/* PEU DE PÀGINA */
+
 footer.peu {
+  max-width: 1050px;
+  margin: 0 auto;
   text-align: center;
   color: var(--tinta-suau);
-  font-size: 0.85rem;
-  padding: 30px 20px 46px;
+  font-size: 0.8rem;
+  padding: 22px 20px 35px;
 }
+
 .peu-llicencia {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   flex-wrap: wrap;
-  margin: 0 0 8px;
+  gap: 9px;
+  margin: 0 0 10px;
 }
-.peu-llicencia img { display: block; }
-footer.peu .autoria { margin: 0; }
-footer.peu .autoria strong { color: var(--tinta); }
 
-/* ---------- Bloc de llicència a la portada ---------- */
-.bloc-llicencia {
-  border: 1px solid var(--vora);
-  border-radius: var(--radi);
-  padding: 18px 20px;
-  margin-top: 22px;
-  text-align: left;
+.peu-llicencia img {
+  display: block;
+}
+
+footer.peu .autoria {
+  margin: 0;
+}
+
+footer.peu .autoria strong {
+  color: var(--tinta);
+}
+
+/* BARRA DE DESPLAÇAMENT */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
   background: var(--fons);
 }
-.bloc-llicencia h3 { margin: 0 0 8px; font-size: 1rem; color: var(--mari); }
-.bloc-llicencia p { margin: 6px 0; font-size: 0.92rem; }
-.bloc-llicencia .badge-cc { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+
+::-webkit-scrollbar-thumb {
+  background: #34463e;
+  border-radius: 6px;
+}
+
+/* ADAPTACIÓ A PANTALLES PETITES */
+
+@media (max-width: 650px) {
+  .contenidor {
+    padding: 0 12px;
+  }
+
+  .panell {
+    padding: 20px;
+  }
+
+  .portada-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .portada-botons {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-nav {
+    gap: 6px;
+  }
+
+  .hero-nav a {
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+
+  .hero-titol {
+    padding-top: 25px;
+  }
+
+  .taula-apartats th,
+  .taula-apartats td {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  pre {
+    padding: 14px;
+    font-size: 0.8rem;
+  }
+
+  .bloc-llicencia {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
