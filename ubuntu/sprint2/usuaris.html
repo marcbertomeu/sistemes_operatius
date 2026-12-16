@@ -1,1 +1,609 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 2 · Gestió d'usuaris, grups i permisos</title>
+  <link rel="stylesheet" href="../../css/estils.css">
 
+  <style>
+    .captura {
+      margin: 24px 0 30px;
+    }
+
+    .captura img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #293b35;
+    }
+
+    .captura figcaption {
+      color: #9caaa3;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .apartat {
+      margin-top: 40px;
+    }
+
+    .nota {
+      background: #14251c;
+      border-left: 4px solid #69df9b;
+      padding: 14px 18px;
+      margin: 20px 0;
+      border-radius: 6px;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="hero">
+  <nav class="hero-nav">
+    <a href="../../index.html">Portada</a>
+    <a href="../index.html">Ubuntu</a>
+    <a href="index.html">Sprint 2</a>
+  </nav>
+
+  <div class="hero-titol">
+    <p class="miguetes">
+      <a href="../../index.html">Portada</a> /
+      <a href="../index.html">Ubuntu</a> /
+      <a href="index.html">Sprint 2</a>
+    </p>
+
+    <h1>Gestió d'usuaris, grups i permisos</h1>
+    <p class="subtitol">
+      Ubuntu · Pràctica guiada «Obrim el gimnàs»
+    </p>
+  </div>
+</header>
+
+<main class="contenidor">
+<section class="panell">
+
+  <h2 id="index-apartats">Índex d'apartats</h2>
+
+  <table class="taula-apartats">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Apartat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td><a href="#nivell0">Preparació del gimnàs</a></td></tr>
+      <tr><td>1</td><td><a href="#nivell1">Usuaris i grups inicials</a></td></tr>
+      <tr><td>2</td><td><a href="#nivell2">Propietaris i permisos</a></td></tr>
+      <tr><td>3</td><td><a href="#nivell3">Permisos de les carpetes</a></td></tr>
+      <tr><td>4</td><td><a href="#nivell4">Configuració de Rita</a></td></tr>
+      <tr><td>5</td><td><a href="#nivell5">Plantilla i variables d'entorn</a></td></tr>
+      <tr><td>6</td><td><a href="#nivell6">Creació d'usuaris amb useradd</a></td></tr>
+      <tr><td>7</td><td><a href="#nivell7">Gestió de la Berta i la Duna</a></td></tr>
+      <tr><td>8</td><td><a href="#nivell8">Canvi de nom del Nil</a></td></tr>
+      <tr><td>9</td><td><a href="#nivell9">Bloquejos i baixes d'usuaris</a></td></tr>
+      <tr><td>10</td><td><a href="#conclusio">Conclusió</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Introducció</h2>
+
+  <p>
+    En aquesta pràctica hem treballat la gestió d'usuaris,
+    grups i permisos en el sistema operatiu Ubuntu.
+    L'activitat consisteix a preparar un gimnàs anomenat
+    Ritme, on hem de gestionar els accessos dels diferents
+    treballadors i socis.
+  </p>
+
+  <p>
+    Durant els diferents nivells hem utilitzat ordres
+    del terminal per crear usuaris i grups, modificar
+    permisos, configurar variables d'entorn i gestionar
+    els comptes del sistema.
+  </p>
+
+  <!-- NIVELL 0 -->
+
+  <article class="apartat" id="nivell0">
+
+    <h2>0. Preparació del gimnàs</h2>
+
+    <p>
+      Primer hem creat la carpeta principal del gimnàs
+      a <code>/srv/gimnas</code>, amb dues subcarpetes:
+      <code>rutines</code> i <code>fitxes</code>.
+    </p>
+
+    <p>
+      A dins hem creat els fitxers inicials per guardar
+      les rutines setmanals i les fitxes personals
+      dels socis.
+    </p>
+
+    <p>
+      També hem preparat l'script <code>porta.sh</code>,
+      que comprova cada nivell i permet obtenir les claus
+      de l'activitat.
+    </p>
+
+  </article>
+
+  <!-- NIVELL 1 -->
+
+  <article class="apartat" id="nivell1">
+
+    <h2>1. Usuaris i grups inicials</h2>
+
+    <p>
+      Hem consultat els usuaris existents amb
+      <code>getent passwd</code> i els grups amb
+      <code>getent group</code>.
+    </p>
+
+    <p>
+      Hem comprovat els comptes de Rita, Berta i Nil,
+      així com els grups als quals pertanyen.
+      D'aquesta manera hem pogut veure com s'organitzen
+      els usuaris i els grups del sistema.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura1.png"
+           alt="Comprovació dels usuaris inicials">
+      <figcaption>
+        Captura 1. Consulta dels usuaris Rita, Berta i Nil
+        amb l'ordre id.
+      </figcaption>
+    </figure>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura2.png"
+           alt="Consulta dels grups del sistema">
+      <figcaption>
+        Captura 2. Consulta dels comptes i dels grups
+        monitors i socis.
+      </figcaption>
+    </figure>
+
+  </article>
+
+  <!-- NIVELL 2 -->
+
+  <article class="apartat" id="nivell2">
+
+    <h2>2. Propietaris i permisos</h2>
+
+    <p>
+      Hem comprovat els propietaris i els permisos
+      dels fitxers de les carpetes <code>rutines</code>
+      i <code>fitxes</code> amb l'ordre <code>ls -l</code>.
+    </p>
+
+    <p>
+      Hem observat que cada fitxer té un propietari
+      i un grup associat, i que els permisos determinen
+      qui pot llegir, modificar o executar els fitxers.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura3.png"
+           alt="Propietaris i permisos dels fitxers">
+      <figcaption>
+        Captura 3. Comprovació dels propietaris
+        i permisos de les rutines i les fitxes.
+      </figcaption>
+    </figure>
+
+    <p>
+      Després hem provat d'accedir a les fitxes
+      personals des de diferents comptes.
+      La Berta pot consultar la seva fitxa,
+      mentre que l'accés al fitxer del Nil està restringit.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura4.1.png"
+           alt="Accés a les fitxes personals">
+      <figcaption>
+        Captura 4.1. Accés de la Berta a la seva fitxa
+        i denegació d'accés a la fitxa del Nil.
+      </figcaption>
+    </figure>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura4.2.png"
+           alt="Permisos d'accés de la Rita">
+      <figcaption>
+        Captura 4.2. La Rita pot llegir la fitxa
+        de la Berta, però no hi pot escriure.
+      </figcaption>
+    </figure>
+
+  </article>
+
+  <!-- NIVELL 3 -->
+
+  <article class="apartat" id="nivell3">
+
+    <h2>3. Permisos de les carpetes</h2>
+
+    <p>
+      Hem modificat els permisos de la carpeta
+      <code>rutines</code> perquè els membres del grup
+      <code>monitors</code> puguin treballar-hi.
+    </p>
+
+    <p>
+      Hem comprovat que la Rita pot crear nous fitxers
+      dins de la carpeta, mentre que la Berta no pot
+      fer-ho perquè no disposa dels permisos necessaris
+      per escriure-hi.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura5.1.png"
+           alt="Permisos de la carpeta rutines">
+      <figcaption>
+        Captura 5.1. Comprovació dels permisos
+        i del grup propietari de rutines.
+      </figcaption>
+    </figure>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura5.2.png"
+           alt="Creació d'un fitxer per la Rita">
+      <figcaption>
+        Captura 5.2. La Rita crea el fitxer dilluns.txt.
+      </figcaption>
+    </figure>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura5.3.png"
+           alt="Accés denegat a la Berta">
+      <figcaption>
+        Captura 5.3. La Berta no pot crear un fitxer
+        a la carpeta rutines.
+      </figcaption>
+    </figure>
+
+  </article>
+
+  <!-- NIVELL 4 -->
+
+  <article class="apartat" id="nivell4">
+
+    <h2>4. Configuració de Rita</h2>
+
+    <p>
+      Hem configurat l'entorn personal de la Rita
+      amb diferents elements, com ara un missatge
+      de benvinguda, una variable d'entorn i un àlies
+      per executar una ordre personalitzada.
+    </p>
+
+    <p>
+      També hem configurat el fitxer de sortides
+      perquè guardi informació quan es tanca la sessió.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura6.png"
+           alt="Configuració de l'entorn de Rita">
+      <figcaption>
+        Captura 6. Comprovació del missatge de benvinguda,
+        la variable SALA, l'àlies entreno i el fitxer sortides.txt.
+      </figcaption>
+    </figure>
+
+  </article>
+
+  <!-- NIVELL 5 -->
+
+  <article class="apartat" id="nivell5">
+
+    <h2>5. Plantilla i variables d'entorn</h2>
+
+    <p>
+      Hem preparat la plantilla general dels usuaris
+      nous a la carpeta <code>/etc/skel</code>.
+      Hi hem afegit un fitxer de benvinguda i un àlies
+      anomenat <code>horari</code>.
+    </p>
+
+    <p>
+      També hem configurat la variable d'entorn
+      <code>GIMNAS</code> mitjançant un fitxer
+      a <code>/etc/profile.d/gimnas.sh</code>.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura7.1.png"
+           alt="Contingut de la plantilla">
+      <figcaption>
+        Captura 7.1. Comprovació dels fitxers
+        de la plantilla /etc/skel.
+      </figcaption>
+    </figure>
+
+    <p>
+      Després hem comprovat el comportament de la plantilla
+      amb la Berta. Com que el seu compte ja existia abans
+      de modificar <code>/etc/skel</code>, no va rebre
+      automàticament els nous elements.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura7.2.png"
+           alt="Comprovació de l'entorn de Berta">
+      <figcaption>
+        Captura 7.2. Comprovació de la sessió de Berta
+        i de l'àlies horari.
+      </figcaption>
+    </figure>
+
+  </article>
+
+  <!-- NIVELL 6 -->
+
+  <article class="apartat" id="nivell6">
+
+    <h2>6. Creació d'usuaris amb useradd</h2>
+
+    <p>
+      Hem creat els usuaris Pol, Duna i Bru per simular
+      noves altes al gimnàs.
+    </p>
+
+    <p>
+      Per crear-los hem utilitzat <code>useradd</code>,
+      indicant la carpeta personal, la shell Bash
+      i els grups als quals havien de pertànyer.
+    </p>
+
+    <p>
+      També hem comprovat les dades dels comptes
+      amb l'ordre <code>id</code> i l'estat de les
+      contrasenyes amb <code>passwd -S</code>.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura8.1.png"
+           alt="Comprovació dels usuaris Pol i Duna">
+      <figcaption>
+        Captura 8.1. Comprovació dels grups
+        dels usuaris Pol i Duna.
+      </figcaption>
+    </figure>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura8.2.png"
+           alt="Comprovació de l'usuari Bru">
+      <figcaption>
+        Captura 8.2. Comprovació de l'usuari Bru
+        i dels grups als quals pertany.
+      </figcaption>
+    </figure>
+
+  </article>
+
+  <!-- NIVELL 7 -->
+
+  <article class="apartat" id="nivell7">
+
+    <h2>7. Gestió de la Berta i la Duna</h2>
+
+    <p>
+      En aquest nivell hem modificat els grups de la Berta.
+      Hem establert <code>monitors</code> com a grup principal
+      i l'hem tret del grup <code>socis</code>.
+    </p>
+
+    <p>
+      També hem comprovat els permisos de la seva carpeta
+      personal i hem creat el fitxer <code>dimarts.txt</code>
+      dins de la carpeta de rutines.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura9.1.png"
+           alt="Grups de la Berta">
+      <figcaption>
+        Captura 9.1. Comprovació dels grups
+        als quals pertany la Berta.
+      </figcaption>
+    </figure>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura9.2.png"
+           alt="Fitxer dimarts de la Berta">
+      <figcaption>
+        Captura 9.2. Creació de dimarts.txt
+        i comprovació dels fitxers de rutines.
+      </figcaption>
+    </figure>
+
+    <p>
+      Finalment, hem tret la Duna del grup
+      <code>prova</code> i hem comprovat que continua
+      pertanyent al grup <code>socis</code>.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura9.3.png"
+           alt="Grups de la Duna">
+      <figcaption>
+        Captura 9.3. La Duna ja no pertany
+        al grup prova, però continua a socis.
+      </figcaption>
+    </figure>
+
+  </article>
+
+  <!-- NIVELL 8 -->
+
+  <article class="apartat" id="nivell8">
+
+    <h2>8. Canvi de nom del Nil</h2>
+
+    <p>
+      Hem canviat el nom de l'usuari <code>nil</code>
+      a <code>nilprat</code> mitjançant l'ordre
+      <code>usermod</code>.
+    </p>
+
+    <p>
+      També hem actualitzat la seva carpeta personal,
+      el nom complet i el fitxer de la seva fitxa
+      dins de <code>/srv/gimnas/fitxes</code>.
+    </p>
+
+    <p>
+      Després hem comprovat que el compte nou funciona
+      correctament i que el nom antic ja no existeix.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura10.png"
+           alt="Canvi de nom de Nil a Nilprat">
+      <figcaption>
+        Captura 10. Canvi del nom de l'usuari
+        a nilprat i comprovació de la seva fitxa.
+      </figcaption>
+    </figure>
+
+  </article>
+
+  <!-- NIVELL 9 -->
+
+  <article class="apartat" id="nivell9">
+
+    <h2>9. Bloquejos i baixes d'usuaris</h2>
+
+    <p>
+      En l'últim nivell hem treballat el bloqueig
+      i l'eliminació de comptes d'usuari.
+    </p>
+
+    <p>
+      Primer hem bloquejat el compte del Pol
+      amb <code>usermod -L</code> i hem comprovat
+      que no podia iniciar sessió.
+    </p>
+
+    <p>
+      Hem guardat l'estat del bloqueig al fitxer
+      <code>bloqueig.txt</code> i posteriorment
+      hem desbloquejat el compte amb
+      <code>usermod -U</code>.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura11.1.png"
+           alt="Bloqueig del compte Pol">
+      <figcaption>
+        Captura 11.1. Estat de la contrasenya del Pol
+        després del bloqueig.
+      </figcaption>
+    </figure>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura11.2.png"
+           alt="Intent d'inici de sessió del Pol">
+      <figcaption>
+        Captura 11.2. Intent d'inici de sessió
+        fallit amb el compte bloquejat.
+      </figcaption>
+    </figure>
+
+    <p>
+      Després hem donat de baixa el Bru i la Duna.
+      En el cas del Bru, primer hem eliminat el compte
+      i després la seva carpeta personal. En el cas
+      de la Duna, hem utilitzat l'opció <code>-r</code>
+      per eliminar també la carpeta personal.
+    </p>
+
+    <p>
+      Finalment, hem eliminat el grup <code>prova</code>,
+      ja que ja no era necessari.
+    </p>
+
+    <figure class="captura">
+      <img src="usuaris-captures/captura11.3.png"
+           alt="Comprovació de les carpetes personals">
+      <figcaption>
+        Captura 11.3. Estat de les carpetes personals
+        abans de completar les baixes dels usuaris.
+      </figcaption>
+    </figure>
+
+    <div class="nota">
+      <strong>Comprovació final:</strong>
+      cal verificar que els comptes Bru i Duna,
+      les seves carpetes personals i el grup prova
+      ja no existeixen, i que el Pol està desbloquejat.
+    </div>
+
+  </article>
+
+  <!-- CONCLUSIÓ -->
+
+  <article class="apartat" id="conclusio">
+
+    <h2>10. Conclusió</h2>
+
+    <p>
+      En aquesta pràctica hem après a gestionar
+      els usuaris i grups d'un sistema Linux,
+      així com a configurar els permisos necessaris
+      perquè cada persona pugui accedir als recursos
+      que li corresponen.
+    </p>
+
+    <p>
+      També hem treballat amb variables d'entorn,
+      plantilles d'usuaris, àlies i diferents ordres
+      per crear, modificar, bloquejar i eliminar comptes.
+    </p>
+
+    <p>
+      La pràctica ens ha servit per entendre millor
+      com funciona l'administració d'usuaris i permisos
+      a Ubuntu i la importància de controlar els accessos
+      als fitxers i directoris.
+    </p>
+
+    <p class="tornar-index">
+      <a href="#index-apartats">↑ Tornar a l'índex</a>
+    </p>
+
+  </article>
+
+  <p>
+    <a class="boto" href="index.html">
+      Tornar a les pràctiques de l'Sprint 2
+    </a>
+  </p>
+
+</section>
+</main>
+
+<footer class="peu">
+  <p class="autoria">
+    Marc Bertomeu Panisello · Sistemes Operatius (ISOPJ1)
+  </p>
+  <p>
+    Pràctica guiada «Obrim el gimnàs».
+  </p>
+</footer>
+
+</body>
+</html>
